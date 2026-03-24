@@ -23,6 +23,7 @@ interface Todo {
 export default function Todo2() {
   const { user } = useUser();
   const supabase = useSupabase();
+  
 
   const [todos, setTodos] = useState<Todo[]>([]);
   const [input, setInput] = useState("");
@@ -38,9 +39,10 @@ export default function Todo2() {
 
       if (isRefreshing) setRefreshing(true);
       else setLoading(true);
+      console.log(user)
 
       const { data, error } = await supabase
-        .from("todos3")
+        .from("tasks")
         .select("*")
         .order("created_at", { ascending: false });
 
@@ -76,7 +78,7 @@ export default function Todo2() {
     setInput("");
 
     const { error } = await supabase
-      .from("todos3")
+      .from("tasks")
       .insert([{ text, completed: false, user_id: user?.id }]);
 
     if (error) {
@@ -93,7 +95,7 @@ export default function Todo2() {
     if (!supabase) return;
 
     const { error } = await supabase
-      .from("todos3")
+      .from("tasks")
       .update({ completed: !completed })
       .eq("id", id);
 
@@ -116,7 +118,7 @@ export default function Todo2() {
         text: "Delete",
         style: "destructive",
         onPress: async () => {
-          const { error } = await supabase.from("todos3").delete().eq("id", id);
+          const { error } = await supabase.from("tasks").delete().eq("id", id);
 
           if (error) {
             Alert.alert("Error", "Failed to delete todo");

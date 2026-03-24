@@ -25,7 +25,7 @@ export function useSupabase() {
   return useMemo(() => {
     return createClient(
       process.env.EXPO_PUBLIC_SUPABASE_URL!,
-      process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+      process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!,
       {
         async accessToken() {
           return session?.getToken() ?? null;

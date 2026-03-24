@@ -107,7 +107,7 @@ export default function SignUpScreen() {
               </View>
               <Text style={styles.title}>Verify Your Email</Text>
               <Text style={styles.subtitle}>
-                We've sent a verification code to your email
+                {"We've sent a verification code to your email"}
               </Text>
             </View>
 
@@ -139,7 +139,7 @@ export default function SignUpScreen() {
             </View>
 
             <View style={styles.footer}>
-              <Text style={styles.footerText}>Didn't receive the code?</Text>
+              <Text style={styles.footerText}>{"Didn't receive the code?"}</Text>
               <TouchableOpacity onPress={() => setPendingVerification(false)}>
                 <Text style={styles.signUpText}> Try Again</Text>
               </TouchableOpacity>
